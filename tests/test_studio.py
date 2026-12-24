@@ -62,4 +62,14 @@ class TestStudio(unittest.TestCase):
             client=studio.Instagram("body")
             with patch.object(client,"request",return_value={"id":"123","username":"gymgyaan.in"}):
                 with self.assertRaises(studio.StudioError): client.verify()
+class TokenFormatting(unittest.TestCase):
+    def test_body_trailing_newline(self):
+        with patch.dict(os.environ, {"BODY_IG_TOKEN":" sample\r\n","BODY_IG_USER_ID":"456"}):
+            self.assertEqual(studio.Instagram("body").token, "sample")
+
+    def test_embedded_newline_rejected(self):
+        with patch.dict(os.environ, {"BODY_IG_TOKEN":"sample\nvalue","BODY_IG_USER_ID":"456"}):
+            with self.assertRaisesRegex(studio.StudioError, "token formatting"):
+                studio.Instagram("body")
+
 if __name__=="__main__":unittest.main()
