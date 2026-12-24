@@ -1,8 +1,9 @@
 {
   "gym:2026-12-24": {
     "content_id": "gym-pushups-001",
-    "status": "publishing",
+    "status": "published",
     "updated_at": "2026-12-24T02:29:41.804424+00:00",
-    "container_id": "17880998703663351"
+    "container_id": "17880998703663351",
+    "media_id": "18121912070019565"
   }
 }
