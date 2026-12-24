@@ -79,7 +79,9 @@ class Instagram:
     def __init__(self, slot):
         cfg = ACCOUNTS[slot]
         self.expected = cfg["username"]
-        self.token = os.environ.get(cfg["prefix"]+"_IG_TOKEN", "")
+        self.token = os.environ.get(cfg["prefix"]+"_IG_TOKEN", "").strip()
+        if not self.token.isascii() or not self.token.isprintable() or " " in self.token:
+            raise StudioError(f"Invalid {slot} token formatting. Replace the token with a single line.")
         self.uid = os.environ.get(cfg["prefix"]+"_IG_USER_ID", "")
         self.version = os.environ.get("IG_API_VERSION") or "v27.0"
         if not self.token or not re.fullmatch(r"\d+", self.uid) or not re.fullmatch(r"v\d+\.\d+", self.version):
@@ -107,7 +109,11 @@ class Instagram:
             except Exception:
                 code = subcode = "unknown"
             raise StudioError(f"Meta rejected request (HTTP {exc.code}; code {code}; subcode {subcode})") from None
-        except (urllib.error.URLError, TimeoutError, ValueError):
+        except json.JSONDecodeError:
+            raise StudioError("Invalid JSON from Meta. Check account status before retrying.") from None
+        except (urllib.error.URLError, TimeoutError):
+            raise StudioError("Meta connection failed. Check account status before retrying.") from None
+        except ValueError:
             raise StudioError("Meta request failed or returned an uncertain response; do not retry publication blindly") from None
         if "error" in result:
             raise StudioError("Meta returned API error")
