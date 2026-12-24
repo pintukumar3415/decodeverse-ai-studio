@@ -43,11 +43,15 @@ def validate_queue(items):
         seen_ids.add(q["id"])
         seen_slots.add(slot)
         if q["approved"] is True:
-            u = urllib.parse.urlsplit(q["video_url"])
-            if u.scheme != "https" or not u.hostname or u.username or u.password:
-                raise StudioError("Approved video needs accessible HTTPS URL without credentials")
-            if u.hostname in {"example.com", "example.org", "localhost"} or u.hostname.endswith(".example"):
-                raise StudioError("Placeholder URL cannot be approved")
+            if q.get("scenes"):
+                if q["video_url"] or len(q["scenes"]) != 4:
+                    raise StudioError("Expected four scenes and no external URL")
+            else:
+                u = urllib.parse.urlsplit(q["video_url"])
+                if u.scheme != "https" or not u.hostname or u.username or u.password:
+                    raise StudioError("Approved video needs accessible HTTPS URL without credentials")
+                if u.hostname in {"example.com", "example.org", "localhost"} or u.hostname.endswith(".example"):
+                    raise StudioError("Placeholder URL cannot be approved")
             if q["licensed_media"] is not True or not q["sources"] or not all(str(s).startswith("https://") for s in q["sources"]):
                 raise StudioError("Approved post must have fact-check sources and verified media rights")
             if not q["caption"].strip() or len(q["caption"]) > 2200:
@@ -124,13 +128,36 @@ class Instagram:
             raise StudioError("Token/account mismatch: refusing publication")
         return self.expected
     def create(self, q):
-        result = self.request("POST", self.uid+"/media", {
-            "media_type":"REELS", "video_url":q["video_url"], "caption":q["caption"], "share_to_feed":"true"
-        })
-        cid = result.get("id")
-        if not cid:
+        data = {"media_type":"REELS", "caption":q["caption"], "share_to_feed":"true"}
+        if q.get("scenes"):
+            import tempfile
+            from reels import render
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder)/"reel.mp4"
+                render(q,path)
+                video = path.read_bytes()
+            data["upload_type"] = "resumable"
+        else:
+            data["video_url"] = q["video_url"]
+        result = self.request("POST", self.uid+"/media", data)
+        cid = str(result.get("id") or "")
+        if not re.fullmatch("[0-9]+", cid):
             raise StudioError("Media container creation was not confirmed")
-        return str(cid)
+        if q.get("scenes"):
+            import http.client
+            conn = http.client.HTTPSConnection("rupload.facebook.com", timeout=120)
+            try:
+                conn.request("POST", f"/ig-api-upload/{self.version}/{cid}", video,
+                             {"Authorization":"OAuth "+self.token, "offset":"0",
+                              "file_size":str(len(video)), "Content-Type":"application/octet-stream"})
+                response = conn.getresponse()
+                if response.status != 200 or json.load(response).get("success") is not True:
+                    raise StudioError("Direct upload rejected. Review the container before retrying.")
+            except (OSError, http.client.HTTPException, ValueError, AttributeError):
+                raise StudioError("Upload uncertain. Review before retrying.") from None
+            finally:
+                conn.close()
+        return cid
     def wait(self, cid, attempts=10, interval=60):
         for n in range(attempts):
             code = self.request("GET", cid, {"fields":"status_code"}).get("status_code")
@@ -174,7 +201,7 @@ def run(slot, date, live=False, persist=False, client_factory=Instagram):
         media_id = client.publish(cid)
         record.update(status="published",media_id=media_id)
         save_state(state,persist)
-    except StudioError:
+    except Exception:
         record["status"] = "review_required"
         save_state(state,persist)
         raise
@@ -213,3 +240,4 @@ def main():
         print("STOP:",str(exc));raise SystemExit(1)
 if __name__=="__main__":
     main()
+
