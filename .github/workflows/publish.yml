@@ -27,10 +27,6 @@ jobs:
     env:
       IG_API_VERSION: ${{ vars.IG_API_VERSION }}
       ENABLE_LIVE_PUBLISHING: ${{ vars.ENABLE_LIVE_PUBLISHING }}
-      GYM_IG_TOKEN: ${{ secrets.GYM_IG_TOKEN }}
-      GYM_IG_USER_ID: ${{ secrets.GYM_IG_USER_ID }}
-      BODY_IG_TOKEN: ${{ secrets.BODY_IG_TOKEN }}
-      BODY_IG_USER_ID: ${{ secrets.BODY_IG_USER_ID }}
       MODE: ${{ inputs.mode || 'schedule' }}
       ACCOUNT: ${{ inputs.account || 'gym' }}
     steps:
@@ -40,7 +36,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install Pillow
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
       - name: Process queue
+        env:
+          GYM_IG_TOKEN: ${{ secrets.GYM_IG_TOKEN }}
+          GYM_IG_USER_ID: ${{ secrets.GYM_IG_USER_ID }}
+          BODY_IG_TOKEN: ${{ secrets.BODY_IG_TOKEN }}
+          BODY_IG_USER_ID: ${{ secrets.BODY_IG_USER_ID }}
         run: python studio.py "$MODE" --account "$ACCOUNT" --persist
+
