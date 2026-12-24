@@ -12,5 +12,11 @@
     "updated_at": "2026-12-24T02:30:24.141167+00:00",
     "container_id": "18038422793687214",
     "media_id": "18366072706223343"
+  },
+  "gym:2026-12-24:GymGyaan-Curl-3D": {
+    "content_id": "GymGyaan-Curl-3D",
+    "status": "claimed",
+    "sha256": "f5df555af4dbcb4ede619bedb23c17eba24819f6bc214c355a94fdeb35356d40",
+    "updated_at": "2026-12-24T03:22:53.390113+00:00"
   }
 }
