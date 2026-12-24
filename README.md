@@ -16,14 +16,14 @@ The sample entries intentionally have no media URL or approval. No post is eligi
 
 ## 1. Meta authorization
 1. Open https://developers.facebook.com/apps/ and sign into your own account. You may need to register as a developer.
-2. Create an app with an Instagram API use case. Choose Instagram API with Instagram Login (Business Login for Instagram), not the retired Basic Display API.
+2. Create an app with an Instagram API use case. Choose API setup with Unified Login and an Instagram Login Compatible configuration under the business portfolio.
 3. Follow the app dashboard's current testing/account authorization steps for both professional Instagram profiles. If additional tester roles or app review are requested, complete them first.
-4. Grant only the permissions necessary for reading the identity and publishing: see the current Meta dashboard and docs (currently instagram_business_basic and instagram_business_content_publish).
-5. Retrieve each account's Instagram professional user ID and authorized Instagram user access token. Never send access tokens, passwords, or OTPs in chat or put them in Git.
-6. Check the selected supported Graph API version in the Meta dashboard. Tokens may expire and require renewal; this starter fails closed on API errors and does not yet refresh tokens automatically.
+4. Grant only the permissions necessary for reading the identity and publishing: see the current Meta dashboard and docs (instagram_basic and instagram_content_publish for Unified Login; review any additional mandatory permissions in Meta's configuration).
+5. Retrieve each account's Instagram professional user ID and authorized test access token from the Unified Login dashboard. Never send access tokens, passwords, or OTPs in chat or put them in Git.
+6. The publisher uses graph.facebook.com and defaults to v27.0, as documented for Unified Login; override IG_API_VERSION if required by your dashboard. Tokens may expire and require renewal; this starter fails closed on API errors and does not yet refresh tokens automatically.
 
 Official docs:
-https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login
+https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started
 https://developers.facebook.com/documentation/instagram-platform/content-publishing
 
 ## 2. Private GitHub repository and credentials
@@ -36,7 +36,7 @@ Create four repository secrets:
 - BODY_IG_TOKEN
 - BODY_IG_USER_ID
 
-Create repository variable IG_API_VERSION with the supported version from Meta (format vNN.0).
+Optionally create repository variable IG_API_VERSION (format vNN.0); the code defaults to v27.0 when it is absent or empty.
 Create ENABLE_LIVE_PUBLISHING with value false. Do not enable it until the read-only identity test and an approved test Reel are ready.
 
 The workflow uses repository write access only to persist a non-secret publication ledger. Check branch rules allow the bot's state commit and push. If branch rules prohibit it, do not weaken branch protection blindly; use another durable store instead. The repository should remain private. Do not store signed secret URLs or private media in the queue. The MP4s must be intended for publication.
@@ -67,4 +67,4 @@ To pause, set ENABLE_LIVE_PUBLISHING=false and disable workflow if desired. If a
 Trend research, verified scripts, cinematographic footage selection and editing, Hinglish narration, subtitle/cover rendering, asset hosting, approval workflow and analytics. These require provider accounts/keys and completion of the live publishing test. For medical content use a batch editorial review rather than silently posting unverified generated advice. An API with free usage quota is not a guarantee of 60 free cinematic videos monthly. There is no third-party publishing subscription required by this starter, but compute, storage, media and TTS services may incur charges.
 
 ## Tests
-Nine offline unit tests cover dry-run isolation, validation, duplicate protection, mocked publishing and uncertain outcomes. They do not establish that Meta will accept actual credentials/media. No real post has been sent.
+Eleven offline unit tests cover dry-run isolation, validation, duplicate protection, mocked publishing and uncertain outcomes. They do not establish that Meta will accept actual credentials/media. No real post has been sent.
