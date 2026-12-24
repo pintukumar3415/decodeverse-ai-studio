@@ -23,9 +23,10 @@
   },
   "body:2026-12-24:BodyDecode-Heartbeat-3D": {
     "content_id": "BodyDecode-Heartbeat-3D",
-    "status": "publishing",
+    "status": "published",
     "sha256": "2e4f3f0ee917dd36b7633cde443fa6a008a60d0efd34f0c0effda594c3a18ba6",
-    "updated_at": "2026-12-24T03:24:01.635119+00:00",
-    "container_id": "18038430257687214"
+    "updated_at": "2026-12-24T03:24:12.557967+00:00",
+    "container_id": "18038430257687214",
+    "media_id": "18423619717088426"
   }
 }
