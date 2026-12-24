@@ -2,11 +2,11 @@
   {
     "id": "gym-pushups-001",
     "account": "gym",
-    "date": "2026-12-25",
-    "title": "Push-ups: which muscles actually work?",
+    "date": "2026-12-24",
+    "title": "Push-ups sirf chest ke liye? 💪",
     "video_url": "",
-    "caption": "Push-ups sirf chest exercise nahi hain. Watch to learn the movement. #GymGyaan #FitnessScience",
-    "approved": false,
+    "caption": "Push-ups sirf chest ke liye? 💪\n\nEk push-up mein chest aur triceps milkar body ko upar uthate hain. Triceps kohni seedhi karte hain aur core body ko ek line mein rakhta hai.\n\nTumhe push-ups karte waqt sabse zyada effort kahan feel hota hai?\n\n#GymGyaan #PushUps #BodyweightTraining #ChestWorkout #FitnessHindi",
+    "approved": true,
     "sources": [
       "https://health.clevelandclinic.org/how-to-do-a-push-up"
     ],
@@ -33,11 +33,11 @@
   {
     "id": "body-kidney-001",
     "account": "body",
-    "date": "2026-12-25",
-    "title": "How kidneys filter blood",
+    "date": "2026-12-24",
+    "title": "Kidneys blood ko kaise filter karti hain? 🫘",
     "video_url": "",
-    "caption": "Kidneys blood ko kaise filter karti hain? Educational content, not personal medical advice. #BodyDecode #HumanBodyScience",
-    "approved": false,
+    "caption": "Kidneys blood ko kaise filter karti hain? 🫘\n\nFilter hone ke baad saara paani urine nahi banta. Kidneys zaroori minerals aur zyadaatar paani ko blood mein wapas bhejti hain. Bacha hua waste aur extra paani milkar urine banate hain.\n\nAgli Reel mein kis organ ka kaam samajhna chahoge?\n\n#BodyDecodeHindi #KidneyFunction #HumanBody #BiologyInHindi #ScienceInHindi",
+    "approved": true,
     "sources": [
       "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"
     ],
@@ -62,4 +62,3 @@
     ]
   }
 ]
-
