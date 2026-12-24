@@ -8,8 +8,9 @@
   },
   "body:2026-12-24": {
     "content_id": "body-kidney-001",
-    "status": "publishing",
+    "status": "published",
     "updated_at": "2026-12-24T02:30:24.141167+00:00",
-    "container_id": "18038422793687214"
+    "container_id": "18038422793687214",
+    "media_id": "18366072706223343"
   }
 }
