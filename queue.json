@@ -7,8 +7,28 @@
     "video_url": "",
     "caption": "Push-ups sirf chest exercise nahi hain. Watch to learn the movement. #GymGyaan #FitnessScience",
     "approved": false,
-    "sources": [],
-    "licensed_media": false
+    "sources": [
+      "https://health.clevelandclinic.org/how-to-do-a-push-up"
+    ],
+    "licensed_media": true,
+    "scenes": [
+      [
+        "Push-ups",
+        "Sirf chest ki exercise?"
+      ],
+      [
+        "Chest",
+        "Chest muscles body ko upar push karne mein help karti hain."
+      ],
+      [
+        "Triceps",
+        "Upar aate waqt triceps kohni seedhi karte hain."
+      ],
+      [
+        "Core",
+        "Core muscles body ko ek line mein rakhne mein madad karti hain."
+      ]
+    ]
   },
   {
     "id": "body-kidney-001",
@@ -18,7 +38,28 @@
     "video_url": "",
     "caption": "Kidneys blood ko kaise filter karti hain? Educational content, not personal medical advice. #BodyDecode #HumanBodyScience",
     "approved": false,
-    "sources": [],
-    "licensed_media": false
+    "sources": [
+      "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"
+    ],
+    "licensed_media": true,
+    "scenes": [
+      [
+        "Kidneys",
+        "Blood kaise filter hota hai?"
+      ],
+      [
+        "Filter",
+        "Chhote molecules aur paani filter se guzarte hain."
+      ],
+      [
+        "Wapasi",
+        "zaroori minerals aur kaafi paani blood mein laut jaate hain."
+      ],
+      [
+        "Urine",
+        "Bacha hua waste aur extra paani urine bante hain."
+      ]
+    ]
   }
 ]
+
