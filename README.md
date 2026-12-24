@@ -1,14 +1,24 @@
-# DecodeVerse AI Content Studio — publishing foundation
+# DecodeVerse Reel Studio
 
-Private two-account reel publishing starter for Pintu Kumar's @gymgyaan.in and @bodydecode.hindi.
-VigyanVerse is on hold. This phase schedules and publishes **finished, reviewed** MP4s. It is not yet a
-complete AI video-generation service. No API credentials, video files or public links are included.
-Nothing is published until you explicitly enable the live gate, authorize the accounts and approve a queue item.
+The studio animates four-scene scripts for @gymgyaan.in and @bodydecode.hindi.
+The two templates illustrate push-ups and kidney filtration. Adapt the artwork
+before using a different topic. Videos are silent 720 × 1280 H.264 at 30 fps.
+
+## Review previews
+
+Open Actions → Reel previews, select a successful run and download reel-previews.
+Draft queue edits on main trigger a render. Artifacts expire in seven days.
+For optional AI rewriting, add OPENAI_API_KEY to Actions secrets and manually
+run Reel previews on main with AI enabled. This sends only the scene text
+from up to two unapproved entries to the OpenAI API and may incur charges.
+Review the resulting draft JSON and MP4. Copy only the chosen scenes into
+queue.json and review the regenerated preview. Drafts never approve themselves.
+The AI rewrites copy. The visuals are drawn by Python and encoded by FFmpeg.
 
 ## Quick start (no external calls)
-Python 3.11 or later; standard library only. On Windows install current Python and open PowerShell:
+Install Python 3.11+, Pillow, FFmpeg and DejaVu Sans. Run these commands in the repository folder.
 
-    cd decodeverse-studio
+    python -m pip install Pillow\n    python reels.py
     python -m unittest discover -s tests -v
     python studio.py preview --account gym --date 2026-12-25
 
@@ -67,4 +77,4 @@ To pause, set ENABLE_LIVE_PUBLISHING=false and disable workflow if desired. If a
 Trend research, verified scripts, cinematographic footage selection and editing, Hinglish narration, subtitle/cover rendering, asset hosting, approval workflow and analytics. These require provider accounts/keys and completion of the live publishing test. For medical content use a batch editorial review rather than silently posting unverified generated advice. An API with free usage quota is not a guarantee of 60 free cinematic videos monthly. There is no third-party publishing subscription required by this starter, but compute, storage, media and TTS services may incur charges.
 
 ## Tests
-Eleven offline unit tests cover dry-run isolation, validation, duplicate protection, mocked publishing and uncertain outcomes. They do not establish that Meta will accept actual credentials/media. No real post has been sent.
+Sixteen offline unit tests cover dry-run isolation, validation, duplicate protection, mocked publishing and uncertain outcomes. They do not establish that Meta will accept actual credentials/media. No real post has been sent.
