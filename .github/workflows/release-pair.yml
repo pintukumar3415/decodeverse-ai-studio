@@ -1,0 +1,63 @@
+name: Publish two reviewed Reels
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release-pair.yml]
+permissions:
+  contents: write
+concurrency:
+  group: decodeverse-publishing
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install Pillow
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify approved batch
+        run: test "$(git hash-object queue.json)" = "2d1b5d61317d9c7c7328c4d1b136603c0f0c56a5"
+      - name: Publish approved pair
+        env:
+          GYM_IG_TOKEN: ${{ secrets.GYM_IG_TOKEN }}
+          GYM_IG_USER_ID: ${{ secrets.GYM_IG_USER_ID }}
+          BODY_IG_TOKEN: ${{ secrets.BODY_IG_TOKEN }}
+          BODY_IG_USER_ID: ${{ secrets.BODY_IG_USER_ID }}
+          ENABLE_LIVE_PUBLISHING: "true"
+        run: |
+          rc=0
+          for account in gym body; do
+            python -u studio.py publish --account "$account" --date 2026-12-24 --persist || rc=1
+          done
+          exit "$rc"
+      - name: Confirm links
+        if: always()
+        env:
+          GYM_IG_TOKEN: ${{ secrets.GYM_IG_TOKEN }}
+          GYM_IG_USER_ID: ${{ secrets.GYM_IG_USER_ID }}
+          BODY_IG_TOKEN: ${{ secrets.BODY_IG_TOKEN }}
+          BODY_IG_USER_ID: ${{ secrets.BODY_IG_USER_ID }}
+        run: |
+          python - <<'PY'
+          import studio
+          for q in studio.read_json(studio.QUEUE):
+              account=q["account"]
+              record=studio.read_json(studio.STATE).get(account+":2026-12-24",{})
+              if record.get("status")=="published":
+                  media=studio.Instagram(account).request("GET",record["media_id"],{"fields":"permalink,caption"})
+                  print(account,media.get("permalink"),"caption match",media.get("caption")==q["caption"])
+          PY
+
