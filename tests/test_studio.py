@@ -50,4 +50,16 @@ class TestStudio(unittest.TestCase):
             with patch.object(studio,"QUEUE",q),patch.object(studio,"STATE",s):
                 studio.run("gym","2026-12-25",False,False,lambda _:self.fail("network called"))
                 self.assertEqual(s.read_text(),"{}")
+    def test_unified_default_api_and_identity(self):
+        with patch.dict(os.environ,{"GYM_IG_TOKEN":"test-token","GYM_IG_USER_ID":"123","IG_API_VERSION":""}):
+            client=studio.Instagram("gym")
+            self.assertEqual(client.base,"https://graph.facebook.com/v27.0")
+            with patch.object(client,"request",return_value={"id":"123","username":"gymgyaan.in"}) as req:
+                self.assertEqual(client.verify(),"gymgyaan.in")
+                req.assert_called_once_with("GET","123",{"fields":"id,username"})
+    def test_unified_token_wrong_account_refused(self):
+        with patch.dict(os.environ,{"BODY_IG_TOKEN":"test-token","BODY_IG_USER_ID":"456","IG_API_VERSION":"v27.0"}):
+            client=studio.Instagram("body")
+            with patch.object(client,"request",return_value={"id":"123","username":"gymgyaan.in"}):
+                with self.assertRaises(studio.StudioError): client.verify()
 if __name__=="__main__":unittest.main()
