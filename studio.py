@@ -81,10 +81,10 @@ class Instagram:
         self.expected = cfg["username"]
         self.token = os.environ.get(cfg["prefix"]+"_IG_TOKEN", "")
         self.uid = os.environ.get(cfg["prefix"]+"_IG_USER_ID", "")
-        self.version = os.environ.get("IG_API_VERSION", "")
+        self.version = os.environ.get("IG_API_VERSION") or "v27.0"
         if not self.token or not re.fullmatch(r"\d+", self.uid) or not re.fullmatch(r"v\d+\.\d+", self.version):
             raise StudioError(f"Missing API version, token or user ID for {slot}")
-        self.base = "https://graph.instagram.com/"+self.version
+        self.base = "https://graph.facebook.com/"+self.version
     def request(self, method, path, data=None):
         data = data or {}
         # Authorization in header; never log full requests, exception URLs, or returned tokens.
